@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>Case</SObjectType>
+    <active>true</active>
+    <businessHours>UrbanKart Support Hours</businessHours>
+    <entryStartDateField>Case.CreatedDate</entryStartDateField>
+    <exitCriteriaFilterItems>
+        <field>Case.IsClosed</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </exitCriteriaFilterItems>
+    <milestones>
+        <agreementType>SLA</agreementType>
+        <businessHours>UrbanKart Support Hours</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectType>Rule</criteriaObjectType>
+            <milestoneCriteriaFilterItems>
+                <field>Case.Status</field>
+                <operation>notEqual</operation>
+                <value>New</value>
+            </milestoneCriteriaFilterItems>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFilterItems>
+            <field>Case.Priority</field>
+            <operation>equals</operation>
+            <value>High</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>First Response - High</milestoneName>
+        <milestonePauseCriteria/>
+        <minutesToComplete>240</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <agreementType>SLA</agreementType>
+        <businessHours>UrbanKart Support Hours</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectType>Rule</criteriaObjectType>
+            <milestoneCriteriaFilterItems>
+                <field>Case.Status</field>
+                <operation>notEqual</operation>
+                <value>New</value>
+            </milestoneCriteriaFilterItems>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFilterItems>
+            <field>Case.Priority</field>
+            <operation>equals</operation>
+            <value>Medium</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>First Response - Medium</milestoneName>
+        <milestonePauseCriteria/>
+        <minutesToComplete>1440</minutesToComplete>
+        <useCriteriaStartTime>false</useCriteriaStartTime>
+    </milestones>
+</EntitlementProcess>

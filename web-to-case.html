@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportIQ | Customer Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10233f;--deep:#0d3b66;--aqua:#19c2b1;--mist:#eef5f8;--line:#d5e2ea;--sun:#ffc857}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Figtree,Arial,sans-serif;color:var(--ink);background:var(--mist);min-height:100vh;display:grid;grid-template-columns:minmax(300px,5fr) 7fr}
+h1,h2,.brand{font-family:"Bricolage Grotesque",Arial,sans-serif}
+
+aside{position:sticky;top:0;height:100vh;overflow:hidden;padding:40px clamp(24px,4vw,56px);background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.brand{font-size:24px;font-weight:800}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.04;margin-bottom:18px}
+aside p{color:#c8dcec;line-height:1.7;max-width:38ch}
+.rings{position:absolute;right:-140px;bottom:-140px;width:420px;height:420px;pointer-events:none}
+.rings i{position:absolute;inset:0;border:2px solid var(--aqua);border-radius:50%;opacity:0;animation:ping 6s ease-out infinite}
+.rings i:nth-child(2){animation-delay:2s}
+.rings i:nth-child(3){animation-delay:4s}
+@keyframes ping{0%{transform:scale(.25);opacity:.8}100%{transform:scale(1);opacity:0}}
+
+main{padding:clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:center}
+.card{width:100%;max-width:720px;background:#fff;border-radius:24px 24px 24px 6px;padding:clamp(20px,4vw,44px);box-shadow:0 24px 60px -30px rgba(13,59,102,.4);animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:#5b7088;margin-bottom:18px}
+.bar{height:6px;background:var(--mist);border-radius:6px;overflow:hidden;margin-bottom:26px}
+.bar b{display:block;height:100%;width:0;background:var(--aqua);transition:width .4s ease}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.full{grid-column:1/-1}
+label,legend{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+input:not([type=radio]),select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfe;transition:border-color .2s,box-shadow .2s,transform .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(25,194,177,.18);transform:translateY(-1px)}
+fieldset{border:0}
+.chips{display:flex;gap:10px}
+.chips label{flex:1;margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:10px;transition:.2s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips label:last-child input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--aqua)}
+.hint{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#6b7f95;margin-top:6px}
+
+button{width:100%;margin-top:24px;padding:16px;border:0;border-radius:12px;font:600 17px Figtree,Arial,sans-serif;color:#06312d;background:var(--aqua);cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px var(--aqua)}
+button:active{transform:none}
+button:disabled{opacity:.7;cursor:wait}
+.note{text-align:center;font-size:13px;color:#6b7f95;margin-top:14px}
+#done{display:none;background:#dff7f3;border-radius:10px;padding:14px;margin-bottom:18px;font-weight:600}
+
+@media(max-width:860px){
+  body{display:block}
+  aside{position:relative;height:auto;padding:28px 22px 44px}
+  .rings{width:260px;height:260px;right:-100px;bottom:-100px}
+  main{padding:0 12px 24px;margin-top:-20px;position:relative}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">SupportIQ</div>
+  <div>
+    <h1>How can we help you?</h1>
+    <p>Tell us what went wrong. Our customer service team will get back to you as soon as possible.</p>
+  </div>
+  <p>Customer Support Portal</p>
+  <!-- <div class="rings"><i></i><i></i><i></i></div> -->
+</aside>
+
+<main>
+<div class="card">
+  <div id="done" role="status">Your request has been sent. We will contact you soon.</div>
+  <h2>Submit a support request</h2>
+  <p class="sub">Name, email, subject and description are required.</p>
+  <div class="bar"><b id="progress"></b></div>
+
+  <form id="caseForm" action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=YOUR_ORG_ID" method="POST">
+    <input type="hidden" name="orgid" value="YOUR_ORG_ID">
+    <input type="hidden" name="retURL" id="retURL" value="">
+
+    <div class="grid">
+      <div><label for="name">Contact name</label><input id="name" name="name" maxlength="80" autocomplete="name" placeholder="Your full name" required></div>
+      <div><label for="email">Email address</label><input id="email" name="email" type="email" maxlength="80" autocomplete="email" placeholder="you@example.com" required></div>
+      <div class="full"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Your contact number"></div>
+
+      <fieldset class="full">
+        <legend>Priority</legend>
+        <div class="chips">
+          <label><input type="radio" name="priority" value="Low"><span>Low</span></label>
+          <label><input type="radio" name="priority" value="Medium" checked><span>Medium</span></label>
+          <label><input type="radio" name="priority" value="High"><span>High</span></label>
+        </div>
+      </fieldset>
+
+      <div class="full"><label for="subject">Subject</label><input id="subject" name="subject" maxlength="80" placeholder="Briefly describe your issue" required></div>
+
+      <div><label for="type">Case type</label>
+        <select id="type" name="type">
+          <option value="">Select case type</option>
+          <option>Mechanical</option><option>Electrical</option><option>Electronic</option><option>Structural</option><option>Other</option>
+        </select></div>
+      <div><label for="reason">Case reason</label>
+        <select id="reason" name="reason">
+          <option value="">Select reason</option>
+          <option>Installation</option><option>Equipment Complexity</option><option>Performance</option><option>Breakdown</option><option>Equipment Design</option><option>Feedback</option><option>Other</option>
+        </select></div>
+
+      <div class="full">
+        <label for="description">Describe your issue</label>
+        <textarea id="description" name="description" maxlength="2000" placeholder="What happened, and how can we help?" required></textarea>
+        <div class="hint"><span>Do not include passwords or payment details.</span><span id="count">0/2000</span></div>
+      </div>
+    </div>
+
+    <button type="submit" id="send">Send request</button>
+    <p class="note">Your details go to our Salesforce support system.</p>
+  </form>
+</div>
+</main>
+
+<script>
+const form = document.getElementById('caseForm');
+const btn = document.getElementById('send');
+const required = [...form.querySelectorAll('[required]')];
+
+// Return to this page after submit (works only on a hosted website)
+if (location.protocol.startsWith('http')) {
+  document.getElementById('retURL').value = location.origin + location.pathname + '?sent=1';
+}
+if (location.search.includes('sent=1')) document.getElementById('done').style.display = 'block';
+
+function update() {
+  const filled = required.filter(f => f.value.trim() && f.checkValidity()).length;
+  document.getElementById('progress').style.width = (filled / required.length * 100) + '%';
+  document.getElementById('count').textContent = document.getElementById('description').value.length + '/2000';
+}
+form.addEventListener('input', update);
+form.addEventListener('submit', () => { btn.disabled = true; btn.textContent = 'Sending request…'; });
+window.addEventListener('pageshow', () => { btn.disabled = false; btn.textContent = 'Send request'; update(); });
+</script>
+</body>
+</html>
